@@ -1,0 +1,307 @@
+/* ===== Hacker Terminal Theme ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #0a0e0a;
+  --panel-bg: #0d1410;
+  --green: #39ff6a;
+  --green-dim: #1f8f3f;
+  --green-faint: #123a1f;
+  --amber: #ffb000;
+  --text: #c8ffd4;
+  --border: #1f8f3f;
+  --danger: #ff4655;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  overflow: hidden;
+}
+
+#matrix-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Login Screen ---------- */
+
+.login-box {
+  background: rgba(10, 14, 10, 0.9);
+  border: 1px solid var(--green-dim);
+  padding: 32px 40px;
+  border-radius: 4px;
+  box-shadow: 0 0 24px rgba(57, 255, 106, 0.15), inset 0 0 40px rgba(57, 255, 106, 0.03);
+  max-width: 640px;
+  width: 90%;
+}
+
+.ascii-logo {
+  color: var(--green);
+  font-size: 8px;
+  line-height: 1.1;
+  text-shadow: 0 0 6px rgba(57, 255, 106, 0.6);
+  margin: 0 0 16px 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.boot-line {
+  color: var(--green-dim);
+  font-size: 13px;
+  margin: 0 0 24px 0;
+}
+
+.cursor {
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+#login-form label {
+  display: block;
+  color: var(--green);
+  font-size: 13px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+#login-form input {
+  width: 100%;
+  background: #000;
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 2px;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+#login-form input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(57, 255, 106, 0.4);
+}
+
+#login-form input::placeholder {
+  color: var(--green-faint);
+}
+
+#login-form button,
+.message-form button {
+  background: var(--green-faint);
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 10px 18px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#login-form button:hover,
+.message-form button:hover {
+  background: var(--green-dim);
+  color: #000;
+  box-shadow: 0 0 12px rgba(57, 255, 106, 0.5);
+}
+
+/* ---------- Chat Screen ---------- */
+
+.terminal {
+  width: 94vw;
+  height: 90vh;
+  max-width: 1200px;
+  background: rgba(10, 14, 10, 0.94);
+  border: 1px solid var(--green-dim);
+  border-radius: 6px;
+  box-shadow: 0 0 30px rgba(57, 255, 106, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.terminal-header {
+  background: var(--green-faint);
+  border-bottom: 1px solid var(--green-dim);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.terminal-header .title {
+  flex: 1;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  display: inline-block;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.terminal-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.user-panel {
+  width: 210px;
+  border-right: 1px solid var(--green-faint);
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+.panel-title {
+  color: var(--green-dim);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+#user-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+#user-list li {
+  padding: 6px 0;
+  color: var(--text);
+  border-bottom: 1px dashed var(--green-faint);
+}
+
+#user-list li::before {
+  content: "● ";
+  color: var(--green);
+  font-size: 9px;
+}
+
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.messages::-webkit-scrollbar,
+.user-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-thumb,
+.user-panel::-webkit-scrollbar-thumb {
+  background: var(--green-dim);
+  border-radius: 4px;
+}
+
+.msg { margin-bottom: 6px; word-wrap: break-word; }
+
+.msg .time {
+  color: var(--green-dim);
+  font-size: 11px;
+  margin-right: 8px;
+}
+
+.msg .user {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.msg.self .user { color: var(--green); }
+
+.msg.system {
+  color: var(--green-dim);
+  font-style: italic;
+}
+
+.typing-indicator {
+  padding: 0 16px;
+  font-size: 12px;
+  color: var(--green-dim);
+  height: 18px;
+}
+
+.message-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--green-faint);
+  padding: 12px 16px;
+}
+
+.prompt-symbol {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.message-form input {
+  flex: 1;
+  background: #000;
+  border: 1px solid var(--green-faint);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  outline: none;
+}
+
+.message-form input:focus {
+  border-color: var(--green-dim);
+}
+
+@media (max-width: 700px) {
+  .user-panel { display: none; }
+  .ascii-logo { font-size: 5px; }
+}
